@@ -1,0 +1,47 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: chat_db
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: chat
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  migrate:
+    build:
+      context: ../backend
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL_RAW: postgresql://chat:chat@postgres:5432/chat_db
+    command: ["/app/migrations/runner.sh"]
+
+  backend:
+    build:
+      context: ../backend
+    depends_on:
+      - postgres
+      - migrate
+    environment:
+      DATABASE_URL: postgresql+psycopg://chat:chat@postgres:5432/chat_db
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-0}
+      TELEGRAM_POLLING_ENABLED: ${TELEGRAM_POLLING_ENABLED:-true}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-*}
+    ports:
+      - '8000:8000'
+
+  frontend:
+    build:
+      context: ../frontend
+    depends_on:
+      - backend
+    ports:
+      - '8080:80'
+
+volumes:
+  postgres_data:

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Chat MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Чат клуба</h1>
+      <p id="userLabel">Не авторизован</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Комната
+        <select id="roomSelect"></select>
+      </label>
+      <button id="connectBtn">Подключить stream</button>
+    </section>
+
+    <section id="messages" class="messages"></section>
+
+    <form id="messageForm" class="composer">
+      <input id="messageInput" type="text" placeholder="Введите сообщение" maxlength="2000" required />
+      <button type="submit">Отправить</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
